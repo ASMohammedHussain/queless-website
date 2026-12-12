@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Portal — QueueLess</title>
+  <meta name="description" content="Log in or register to join queues, receive your digital token, and track your position in real time." />
+  <link rel="stylesheet" href="global.css" />
+  <link rel="stylesheet" href="user-login.css" />
+</head>
+<body>
+
+<!-- ============ AUTH SCREEN ============ -->
+<div class="auth-screen" id="auth-screen">
+
+  <!-- Left brand panel -->
+  <div class="auth-brand">
+    <div class="auth-brand-inner">
+      <a href="index.html" class="auth-logo">QueueLess</a>
+      <div class="auth-brand-body">
+        <h1 class="auth-brand-title">Your time,<br/><em>reclaimed.</em></h1>
+        <p class="auth-brand-desc">
+          Join any queue remotely, track your position in real time, and arrive only when it is your turn.
+        </p>
+        <ul class="auth-feature-list">
+          <li><span class="afl-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Register and log in to the system</li>
+          <li><span class="afl-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>View all available queues</li>
+          <li><span class="afl-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Join a selected queue instantly</li>
+          <li><span class="afl-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Receive a token upon joining</li>
+          <li><span class="afl-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Check your current queue position</li>
+          <li><span class="afl-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Leave the queue at any time</li>
+        </ul>
+      </div>
+
+      <!-- Decorative floating token card -->
+      <div class="auth-deco-card" aria-hidden="true">
+        <div class="deco-token-badge">G-038</div>
+        <div>
+          <div class="deco-token-label">Your Token &mdash; In Queue</div>
+          <div class="deco-token-pos">Position 4 &bull; ~12 min wait</div>
+        </div>
+        <div class="deco-live-dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right form panel -->
+  <div class="auth-form-side">
+    <div class="auth-form-wrap">
+
+      <!-- Portal switcher -->
+      <div class="portal-switcher" role="tablist" aria-label="Portal selection">
+        <a href="user-login.html" class="portal-btn active" aria-current="page">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          User Login
+        </a>
+        <a href="admin-login.html" class="portal-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Administrator
+        </a>
+      </div>
+
+      <!-- Sign In / Register tabs -->
+      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+        <button class="auth-tab active" id="tab-login" role="tab" aria-selected="true" data-tab="login">Sign In</button>
+        <button class="auth-tab" id="tab-register" role="tab" aria-selected="false" data-tab="register">Register</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="auth-panel" id="panel-login">
+        <div class="auth-panel-head">
+          <h2>Welcome back</h2>
+          <p>Sign in to your QueueLess account</p>
+        </div>
+        <form id="form-login" novalidate>
+          <div class="form-field">
+            <label for="login-email">Email address</label>
+            <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <div class="form-field">
+            <label for="login-password">Password</label>
+            <div class="form-input-wrap">
+              <input type="password" id="login-password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" autocomplete="current-password" />
+              <button type="button" class="form-eye" data-input="login-password" aria-label="Show password">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="form-meta-row">
+            <a href="#" class="form-link" id="forgot-link">Forgot password?</a>
+          </div>
+          <button type="submit" class="form-submit" id="login-submit">
+            <span>Sign In</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+          <p class="form-switch-text">No account? <button type="button" class="form-switch-btn" data-to="register">Create one here</button></p>
+        </form>
+      </div>
+
+      <!-- REGISTER -->
+      <div class="auth-panel hidden" id="panel-register">
+        <div class="auth-panel-head">
+          <h2>Create account</h2>
+          <p>Join QueueLess &mdash; completely free</p>
+        </div>
+        <form id="form-register" novalidate>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="reg-first">First name</label>
+              <input type="text" id="reg-first" placeholder="Alex" autocomplete="given-name" />
+            </div>
+            <div class="form-field">
+              <label for="reg-last">Last name</label>
+              <input type="text" id="reg-last" placeholder="Smith" autocomplete="family-name" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="reg-email">Email address</label>
+            <input type="email" id="reg-email" placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <div class="form-field">
+            <label for="reg-phone">Phone number</label>
+            <input type="tel" id="reg-phone" placeholder="+91 98765 43210" autocomplete="tel" />
+          </div>
+          <div class="form-field">
+            <label for="reg-password">Create password</label>
+            <div class="form-input-wrap">
+              <input type="password" id="reg-password" placeholder="Min. 8 characters" autocomplete="new-password" />
+              <button type="button" class="form-eye" data-input="reg-password" aria-label="Show password">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="pw-strength-row" id="pw-strength">
+              <div class="pw-bar"></div><div class="pw-bar"></div><div class="pw-bar"></div><div class="pw-bar"></div>
+              <span class="pw-label" id="pw-label"></span>
+            </div>
+          </div>
+          <label class="form-checkbox-label">
+            <input type="checkbox" id="reg-terms" />
+            <span class="form-checkbox-box"></span>
+            <span>I agree to the <a href="#" class="form-link">Terms of Service</a></span>
+          </label>
+          <button type="submit" class="form-submit" id="register-submit">
+            <span>Create Account</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+          <p class="form-switch-text">Have an account? <button type="button" class="form-switch-btn" data-to="login">Sign in</button></p>
+        </form>
+      </div>
+
+      <a href="index.html" class="auth-back">&#8592; Back to home</a>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============ DASHBOARD SCREEN ============ -->
+<div class="dash-screen hidden" id="dash-screen">
+
+  <!-- Sidebar -->
+  <aside class="dash-sidebar" id="dash-sidebar">
+    <div class="dash-sidebar-top">
+      <a href="index.html" class="dash-logo">QueueLess</a>
+      <div class="dash-user-pill">
+        <div class="dash-avatar" id="dash-avatar">A</div>
+        <div class="dash-user-info">
+          <div class="dash-user-name" id="dash-user-name">Alex Smith</div>
+          <div class="dash-user-role">User Account</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="dash-nav">
+      <button class="dash-nav-btn active" data-view="queues">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Browse Queues
+      </button>
+      <button class="dash-nav-btn" data-view="token">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        My Token
+        <span class="nav-badge hidden" id="token-badge">1</span>
+      </button>
+      <button class="dash-nav-btn" data-view="history">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/></svg>
+        History
+      </button>
+    </nav>
+
+    <button class="dash-logout" id="dash-logout">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Sign Out
+    </button>
+  </aside>
+
+  <main class="dash-main">
+
+    <!-- Mobile topbar -->
+    <div class="dash-topbar">
+      <button class="dash-hamburger" id="dash-hamburger" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <span class="dash-topbar-logo">QueueLess</span>
+      <div class="dash-avatar sm" id="dash-avatar-sm">A</div>
+    </div>
+
+    <!-- VIEW: Browse Queues -->
+    <section class="dash-view" id="view-queues">
+      <div class="view-head">
+        <div>
+          <h2 class="view-title">Browse Queues</h2>
+          <p class="view-sub">Select a service to join the virtual queue</p>
+        </div>
+        <div class="search-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="search" id="queue-search" class="search-input" placeholder="Search queues&hellip;" />
+        </div>
+      </div>
+
+      <div class="cat-filters">
+        <button class="cat-btn active" data-cat="all">All</button>
+        <button class="cat-btn" data-cat="health">Healthcare</button>
+        <button class="cat-btn" data-cat="bank">Banking</button>
+        <button class="cat-btn" data-cat="govt">Government</button>
+        <button class="cat-btn" data-cat="retail">Retail</button>
+      </div>
+
+      <div class="queue-grid" id="queue-grid"></div>
+    </section>
+
+    <!-- VIEW: My Token -->
+    <section class="dash-view hidden" id="view-token">
+      <div class="view-head">
+        <div>
+          <h2 class="view-title">My Token</h2>
+          <p class="view-sub">Live position tracking</p>
+        </div>
+      </div>
+
+      <div class="empty-state" id="empty-token">
+        <div class="empty-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <h3>No active token</h3>
+        <p>Join a queue from Browse Queues to receive your digital token</p>
+        <button class="form-submit sm" id="empty-go-browse">Browse Queues</button>
+      </div>
+
+      <div class="active-token hidden" id="active-token">
+        <div class="token-main-card">
+          <div class="token-top-row">
+            <div class="token-left">
+              <div class="token-label-sm">Your Token</div>
+              <div class="token-num" id="t-number">G-038</div>
+            </div>
+            <div class="token-right">
+              <div class="token-label-sm">Status</div>
+              <div class="token-status-pill" id="t-status">In Queue</div>
+            </div>
+          </div>
+          <div class="token-service-name" id="t-service">City Hospital &mdash; OPD Queue</div>
+
+          <div class="token-stats-row">
+            <div class="t-stat">
+              <div class="t-stat-val" id="t-ahead">8</div>
+              <div class="t-stat-label">Ahead</div>
+              <div class="t-stat-unit">people</div>
+            </div>
+            <div class="t-stat-sep"></div>
+            <div class="t-stat">
+              <div class="t-stat-val" id="t-wait">~24</div>
+              <div class="t-stat-label">Est. Wait</div>
+              <div class="t-stat-unit">minutes</div>
+            </div>
+            <div class="t-stat-sep"></div>
+            <div class="t-stat">
+              <div class="t-stat-val" id="t-counter">03</div>
+              <div class="t-stat-label">Counter</div>
+              <div class="t-stat-unit">assigned</div>
+            </div>
+          </div>
+
+          <div class="t-progress-wrap">
+            <div class="t-progress-meta">
+              <span>Progress: <strong id="t-progress-text">28 of 39 served</strong></span>
+              <span id="t-pct">72%</span>
+            </div>
+            <div class="t-progress-bar" role="progressbar">
+              <div class="t-progress-fill" id="t-fill" style="width:72%"></div>
+            </div>
+          </div>
+
+          <div class="t-notif" id="t-notif">
+            <span class="t-notif-dot"></span>
+            <div>
+              <div class="t-notif-title">Your turn is approaching</div>
+              <div class="t-notif-body" id="t-notif-body">8 people ahead &mdash; start heading over soon.</div>
+            </div>
+          </div>
+
+          <button class="leave-btn" id="leave-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Leave Queue
+          </button>
+          <p class="t-live-note">Live updates every 30 seconds</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: History -->
+    <section class="dash-view hidden" id="view-history">
+      <div class="view-head">
+        <div>
+          <h2 class="view-title">Queue History</h2>
+          <p class="view-sub">Your past visits and completed queues</p>
+        </div>
+      </div>
+      <div class="history-list" id="history-list"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Confirm leave modal -->
+<div class="modal-overlay hidden" id="leave-modal">
+  <div class="modal-backdrop" id="leave-backdrop"></div>
+  <div class="modal-box">
+    <h3>Leave this queue?</h3>
+    <p>You will lose your current token and position in the queue.</p>
+    <div class="modal-btns">
+      <button class="modal-cancel" id="leave-cancel">Keep My Spot</button>
+      <button class="modal-danger" id="leave-confirm">Leave Queue</button>
+    </div>
+  </div>
+</div>
+
+<script src="user-login.js"></script>
+</body>
+</html>

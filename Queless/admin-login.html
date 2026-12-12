@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal — QueueLess</title>
+  <meta name="description" content="Administrator login to manage queues, call tokens, and monitor live activity." />
+  <link rel="stylesheet" href="global.css" />
+  <link rel="stylesheet" href="admin-login.css" />
+</head>
+<body>
+
+<!-- ============ ADMIN AUTH SCREEN ============ -->
+<div class="adm-auth" id="adm-auth">
+
+  <!-- Left brand -->
+  <div class="adm-brand">
+    <div class="adm-brand-inner">
+      <a href="index.html" class="adm-logo">QueueLess</a>
+      <div class="adm-brand-body">
+        <div class="adm-shield-wrap" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h1 class="adm-brand-title">Administrator<br/><em>Control Panel</em></h1>
+        <p class="adm-brand-desc">Restricted access. Manage queues, call tokens, monitor activity, and control your entire service operation.</p>
+        <ul class="adm-feature-list">
+          <li><span class="adm-fl-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Secure admin login</li>
+          <li><span class="adm-fl-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Create and manage queues</li>
+          <li><span class="adm-fl-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>View all people currently waiting</li>
+          <li><span class="adm-fl-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Call the next token in the queue</li>
+          <li><span class="adm-fl-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Update the status of any token</li>
+          <li><span class="adm-fl-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Complete or remove tokens as needed</li>
+        </ul>
+      </div>
+      <div class="adm-restricted-badge" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        RESTRICTED ACCESS &mdash; AUTHORISED PERSONNEL ONLY
+      </div>
+    </div>
+  </div>
+
+  <!-- Right form -->
+  <div class="adm-form-side">
+    <div class="adm-form-wrap">
+
+      <!-- Portal switcher -->
+      <div class="portal-switcher" role="tablist" aria-label="Portal selection">
+        <a href="user-login.html" class="portal-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          User Login
+        </a>
+        <a href="admin-login.html" class="portal-btn active" aria-current="page">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Administrator
+        </a>
+      </div>
+
+      <div class="adm-form-head">
+        <div class="adm-form-logo">QueueLess</div>
+        <h2>Admin Sign In</h2>
+        <p>Enter your administrator credentials to continue</p>
+      </div>
+
+
+      <div class="adm-security-notice">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        This portal is for authorised administrators only. Unauthorised access is prohibited.
+      </div>
+
+      <form id="adm-form" novalidate>
+        <div class="form-field">
+          <label for="adm-id">Administrator ID</label>
+          <input type="text" id="adm-id" placeholder="ADM-XXXX" autocomplete="username" />
+        </div>
+        <div class="form-field">
+          <label for="adm-password">Password</label>
+          <div class="form-input-wrap">
+            <input type="password" id="adm-password" placeholder="&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;" autocomplete="current-password" />
+            <button type="button" class="form-eye" data-input="adm-password" aria-label="Show password">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="adm-key">Access Key</label>
+          <div class="form-input-wrap">
+            <input type="password" id="adm-key" placeholder="Admin access key" autocomplete="off" />
+            <button type="button" class="form-eye" data-input="adm-key" aria-label="Show key">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="adm-submit" id="adm-submit">
+          <span>Access Dashboard</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </button>
+        <p class="adm-hint">Demo: any non-empty values will sign you in.</p>
+      </form>
+      <a href="index.html" class="adm-back">&#8592; Back to home</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN DASHBOARD ============ -->
+<div class="adm-dash hidden" id="adm-dash">
+
+  <!-- Sidebar -->
+  <aside class="adm-sidebar" id="adm-sidebar">
+    <div class="adm-sidebar-top">
+      <a href="index.html" class="adm-dash-logo">QueueLess</a>
+      <div class="adm-user-pill">
+        <div class="adm-avatar" id="adm-avatar">A</div>
+        <div>
+          <div class="adm-user-name" id="adm-user-name">Admin</div>
+          <div class="adm-user-role">Administrator</div>
+        </div>
+      </div>
+    </div>
+    <nav class="adm-nav">
+      <button class="adm-nav-btn active" data-view="live">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        Live Queue
+        <span class="adm-live-dot"></span>
+      </button>
+      <button class="adm-nav-btn" data-view="queues">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Manage Queues
+      </button>
+      <button class="adm-nav-btn" data-view="tokens">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        All Tokens
+      </button>
+      <button class="adm-nav-btn" data-view="analytics">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Analytics
+      </button>
+    </nav>
+    <button class="adm-logout" id="adm-logout">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Sign Out
+    </button>
+  </aside>
+
+  <main class="adm-main">
+    <!-- Mobile topbar -->
+    <div class="adm-topbar">
+      <button class="adm-hamburger" id="adm-hamburger" aria-label="Toggle menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <span class="adm-topbar-logo">Admin Panel</span>
+      <div class="adm-avatar sm" id="adm-avatar-sm">A</div>
+    </div>
+
+    <!-- VIEW: Live Queue -->
+    <section class="adm-view" id="view-live">
+      <div class="adm-view-head">
+        <div>
+          <h2 class="adm-view-title">Live Queue</h2>
+          <p class="adm-view-sub">Real-time queue management &mdash; call, complete, or skip tokens</p>
+        </div>
+        <div class="adm-live-indicator">
+          <span class="adm-live-dot-sm"></span> LIVE
+        </div>
+      </div>
+
+      <!-- Stats row -->
+      <div class="adm-stats-row" id="adm-stats"></div>
+
+      <!-- Now Serving + Actions -->
+      <div class="adm-serving-wrap">
+        <div class="adm-serving-card" id="adm-serving-card">
+          <div class="adm-serving-top">
+            <div>
+              <div class="adm-serving-label">NOW SERVING</div>
+              <div class="adm-serving-token" id="adm-now-token">G-041</div>
+            </div>
+            <div class="adm-serving-meta">
+              <div class="adm-sm-label">Counter</div>
+              <div class="adm-sm-val" id="adm-counter">02</div>
+            </div>
+            <div class="adm-serving-meta">
+              <div class="adm-sm-label">Elapsed</div>
+              <div class="adm-sm-val" id="adm-elapsed">00:00</div>
+            </div>
+          </div>
+          <div class="adm-action-row">
+            <button class="adm-action-btn next" id="btn-call-next">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              Call Next
+            </button>
+            <button class="adm-action-btn complete" id="btn-complete">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Complete
+            </button>
+            <button class="adm-action-btn skip" id="btn-skip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.08-9.96"/></svg>
+              Skip
+            </button>
+          </div>
+        </div>
+
+        <!-- Queue list -->
+        <div class="adm-queue-table">
+          <div class="adm-table-head">
+            <span>Token</span><span>Service</span><span>Status</span><span>Wait</span><span>Action</span>
+          </div>
+          <div id="adm-queue-rows"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: Manage Queues -->
+    <section class="adm-view hidden" id="view-queues">
+      <div class="adm-view-head">
+        <div>
+          <h2 class="adm-view-title">Manage Queues</h2>
+          <p class="adm-view-sub">Create, configure, and toggle your service queues</p>
+        </div>
+        <button class="adm-create-btn" id="adm-create-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New Queue
+        </button>
+      </div>
+      <div class="adm-queues-list" id="adm-queues-list"></div>
+    </section>
+
+    <!-- VIEW: All Tokens -->
+    <section class="adm-view hidden" id="view-tokens">
+      <div class="adm-view-head">
+        <div>
+          <h2 class="adm-view-title">All Tokens</h2>
+          <p class="adm-view-sub">Search and manage every token in the system</p>
+        </div>
+        <div class="search-wrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="search" id="token-search" class="search-input" placeholder="Search token&hellip;" />
+        </div>
+      </div>
+      <div class="adm-tokens-table">
+        <div class="adm-table-head">
+          <span>Token</span><span>User</span><span>Queue</span><span>Status</span><span>Joined</span><span>Action</span>
+        </div>
+        <div id="adm-token-rows"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: Analytics -->
+    <section class="adm-view hidden" id="view-analytics">
+      <div class="adm-view-head">
+        <div>
+          <h2 class="adm-view-title">Analytics</h2>
+          <p class="adm-view-sub">Service metrics and throughput overview</p>
+        </div>
+      </div>
+      <div class="analytics-grid" id="analytics-grid"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- New Queue Modal -->
+<div class="modal-overlay hidden" id="new-queue-modal">
+  <div class="modal-backdrop" id="nq-backdrop"></div>
+  <div class="modal-box wide">
+    <h3>Create New Queue</h3>
+    <form id="new-queue-form" novalidate>
+      <div class="form-field">
+        <label for="nq-name">Queue Name</label>
+        <input type="text" id="nq-name" placeholder="e.g. City Hospital OPD" />
+      </div>
+      <div class="form-row-2">
+        <div class="form-field">
+          <label for="nq-counters">Counters</label>
+          <input type="number" id="nq-counters" placeholder="2" min="1" max="20" />
+        </div>
+        <div class="form-field">
+          <label for="nq-capacity">Max Capacity</label>
+          <input type="number" id="nq-capacity" placeholder="100" min="1" />
+        </div>
+      </div>
+      <div class="modal-btns">
+        <button type="button" class="modal-cancel" id="nq-cancel">Cancel</button>
+        <button type="submit" class="adm-submit sm">Create Queue</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="admin-login.js"></script>
+</body>
+</html>
